@@ -45,7 +45,19 @@ class ProductResource extends Resource
                                 Forms\Components\FileUpload::make('images')
                                     ->multiple()
                                     ->directory('products')
-                                    ->reorderable(),
+                                    ->reorderable()
+                                    ->maxFiles(5)
+                                    ->image()
+                                    ->imageEditor(),
+                            ])
+                            ->collapsible(),
+                        Forms\Components\Section::make('Video')
+                            ->schema([
+                                Forms\Components\TextInput::make('video_url')
+                                    ->label('Video URL')
+                                    ->url()
+                                    ->placeholder('https://www.youtube.com/watch?v=...')
+                                    ->helperText('Enter a YouTube or Vimeo video URL'),
                             ])
                             ->collapsible(),
                     ])

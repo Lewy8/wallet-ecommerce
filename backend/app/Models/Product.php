@@ -18,6 +18,7 @@ class Product extends Model
         'stock',
         'category_id',
         'images',
+        'video_url',
         'is_active',
         'is_featured',
     ];
