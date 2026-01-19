@@ -1,5 +1,6 @@
-import { getProduct, getImageUrl } from '@/lib/api';
+import { getProduct } from '@/lib/api';
 import AddToCartButton from '@/components/AddToCartButton';
+import ProductGallery from '@/components/ProductGallery';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
@@ -20,8 +21,6 @@ export default async function ProductPage({ params }: PageProps) {
         notFound();
     }
 
-    const mainImage = product.images?.[0] ? getImageUrl(product.images[0]) : '/placeholder.png';
-
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             {/* Back Button */}
@@ -36,13 +35,11 @@ export default async function ProductPage({ params }: PageProps) {
             <div className="lg:grid lg:grid-cols-2 lg:gap-x-12 lg:items-start">
                 {/* Image Gallery */}
                 <div className="flex flex-col">
-                    <div className="aspect-square w-full overflow-hidden rounded-2xl bg-gradient-to-br from-pink-50 to-rose-50 border border-pink-100 shadow-lg">
-                        <img
-                            src={mainImage}
-                            alt={product.name}
-                            className="h-full w-full object-cover object-center hover:scale-105 transition-transform duration-500"
-                        />
-                    </div>
+                    <ProductGallery
+                        images={product.images || []}
+                        videoUrl={product.video_url}
+                        productName={product.name}
+                    />
                 </div>
 
                 {/* Product Info */}

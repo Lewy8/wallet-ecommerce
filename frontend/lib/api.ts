@@ -13,12 +13,16 @@ export interface Product {
     name: string;
     slug: string;
     description: string;
-    price: number;
+    price: string;
     stock: number;
+    category_id: number;
+    category?: Category;
     images: string[];
-    category: Category;
+    video_url?: string | null;
     is_active: boolean;
     is_featured: boolean;
+    created_at: string;
+    updated_at: string;
 }
 
 export interface Category {
