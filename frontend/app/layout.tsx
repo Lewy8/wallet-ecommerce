@@ -1,10 +1,15 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Poppins } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import { CartProvider } from '@/context/CartContext';
 
-const inter = Inter({ subsets: ['latin'] });
+const poppins = Poppins({
+  weight: ['300', '400', '500', '600', '700', '800'],
+  subsets: ['latin'],
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: "Jackie's Thrifts - Curated Thrift Treasures",
@@ -18,18 +23,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className={poppins.className}>
         <CartProvider>
           <div className="min-h-screen bg-[#fef3f2] flex flex-col">
             <Navbar />
             <main className="flex-grow">
               {children}
             </main>
-            <footer className="bg-white border-t mt-auto">
-              <div className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-gray-500 text-sm">
-                &copy; {new Date().getFullYear()} Jackie's Thrifts. All rights reserved. 💖
-              </div>
-            </footer>
+            <Footer />
           </div>
         </CartProvider>
       </body>
